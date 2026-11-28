@@ -273,8 +273,8 @@ public class Assembler {
                     }
                 }
                 catch (NumberFormatException e) {
-                    System.err.printf("Syntax Error: The immediate operand at line %d must be"+
-                            " either binary, decimal, or hexadecimal\n", lineNo);
+                    String s = e.getMessage();
+                    System.err.printf("Syntax Error: The immediate operand at line %d %s", lineNo, (s.isBlank() ? "must be either binary, decimal, or hexadecimal.\n" : s));
                     return false;
                 }
 
