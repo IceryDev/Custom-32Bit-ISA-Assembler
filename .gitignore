@@ -29,3 +29,5 @@ src/test.oas
 result.txt
 out
 out/*
+.idea/*
+.idea

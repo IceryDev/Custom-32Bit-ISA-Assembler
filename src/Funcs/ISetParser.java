@@ -174,6 +174,7 @@ public class ISetParser {
                 }
                 int sign = (this.reverse) ? -1 : 1;
                 int opCount = Integer.parseInt(tokens[7]);
+                boolean allowReg = tokens[9].compareTo(TRUE_VAL) == 0;
                 Instruction tmp = new Instruction(Integer.decode(tokens[1]),
                         tokens[2].compareTo(TRUE_VAL) == 0,
                         tokens[3].compareTo(TRUE_VAL) == 0,
@@ -182,9 +183,9 @@ public class ISetParser {
                         (tokens[6].compareTo(TRUE_VAL) == 0 && opCount == 2),
                         opCount,
                         tokens[8].compareTo(TRUE_VAL) == 0,
-                        tokens[9].compareTo(TRUE_VAL) == 0,
+                        allowReg,
                         tokens[10].compareTo(TRUE_VAL) == 0,
-                        Integer.parseInt(tokens[11]) * sign);
+                        Integer.parseInt(tokens[11]) * sign * (allowReg ? 1 : 0));
 
                 if (tmp.opCount() > 3) {
                     System.err.println("Error: This assembler only supports instructions with 2 or 3 operands. " +
@@ -213,14 +214,4 @@ public class ISetParser {
             return false;
         }
     }
-
-    //  For testing
-//    public void printInstructions() {
-//        if (this.iset.isEmpty()) return;
-//
-//        for (String val : this.iset.keySet()) {
-//            Instruction tmp = this.iset.get(val);
-//            System.out.printf("%s, %d, %d, %b, %b\n", val, tmp.opCode(), tmp.opCount(), tmp.isBranch(), tmp.isCompare());
-//        }
-//    }
 }

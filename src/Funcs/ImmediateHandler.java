@@ -3,6 +3,7 @@ package Funcs;
 public class ImmediateHandler {
     public final String BINARY_PREFIX = "0b";
     public final String HEXADECIMAL_PREFIX = "0x";
+    public final char NEGATIVE_PREFIX = '-';
     public final int PREFIX_END_INDEX = 3;
     public final int DELIMITER_END_INDEX = 1;
 
