@@ -95,6 +95,27 @@ register operand 2, register operand containing address, value register for stor
 - "//": Precedes comments (Multi-line comments not supported)
 - ":": Succeeds a label name
 
+### Immediate Format
+
+- Since the SB field in the instruction is fixed to 4 bits, instructions except load instructions can only use values within the 4-bit range.
+- This assembler allows immediate values that are binary, hexadecimal, character, and decimal. ONLY decimal values are allowed to be negative. Here are some examples using ARM mnemonics:
+
+```
+ADD     R0 R0 #5     //Decimal unsigned
+LDR     R0 #-25      //Decimal signed
+LDR     R0 #0x20     //Hexadecimal
+LDR     R0 #0b1001   //Binary
+LDR     R0 #'A'      //Character
+```
+
+Note that due to how the assembler parses the instructions, the space character is not allowed directly as an immediate. You should use its escape-character version. Additionally, the following escape characters are supported:
+- `'\s'`: Space
+- `'\0'`: Null
+- `'\t'`: Tab
+- `'\n'`: Newline
+- `'\\'`: Backslash
+- `'\''`: Single quote
+
 ### Running the Assembler
 To run this assembler, you need JDK 21 or later. Configure your XML file, create your instruction set in the given CSV format, and write your assembly code in a file with the extension .oas (for Orbyte Assembly) in the format described above.
 
