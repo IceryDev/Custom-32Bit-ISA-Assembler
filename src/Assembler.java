@@ -297,7 +297,7 @@ public class Assembler {
                             return false;
                         }
                         opBits = opBits << PAYLOAD_SLOT_WIDTH;
-                        if (isp.fillAllForLoad) opBits += memory.size();
+                        if (isp.fillAllForLoad) opBits += drVal;
                         opBits = (opBits << (PAYLOAD_SLOT_WIDTH)) + (memory.size());
                         memory.add(immediateValue);
                     }
